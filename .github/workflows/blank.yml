@@ -1,0 +1,32 @@
+name: Analyse de la machine virtuelle
+
+on:
+  workflow_dispatch:
+
+jobs:
+  analyse:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Informations système
+        run: |
+          echo "===== SYSTEME ====="
+          uname -a
+          cat /etc/os-release
+
+          echo "===== PROCESSEUR ====="
+          nproc
+          lscpu
+
+          echo "===== MEMOIRE ====="
+          free -h
+
+          echo "===== STOCKAGE ====="
+          df -h
+
+          echo "===== RESEAU ====="
+          hostname -I
+          ip addr
+
+          echo "===== TEST INTERNET ====="
+          curl -I --max-time 15 https://google.com
